@@ -13,9 +13,7 @@ import {
   Menu,
   X,
   ShieldCheck,
-  AlertTriangle,
-  Smartphone,
-  ExternalLink
+  AlertTriangle
 } from 'lucide-react';
 
 export default function AdminLayout() {
@@ -105,7 +103,7 @@ export default function AdminLayout() {
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+        <nav className="flex-1 px-3 py-5 space-y-1.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -144,27 +142,10 @@ export default function AdminLayout() {
               </NavLink>
             );
           })}
-
-          <div className="pt-4 mt-4 border-t border-slate-800/80">
-            <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-              Akses Cepat Pengujian
-            </div>
-            <NavLink
-              to="/user/dashboard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs text-slate-400 hover:text-blue-300 hover:bg-blue-950/30 transition-colors border border-dashed border-slate-800"
-            >
-              <div className="flex items-center gap-2.5">
-                <Smartphone className="w-4 h-4 text-blue-400" />
-                <span>Simulasi Mode User</span>
-              </div>
-              <ExternalLink className="w-3 h-3 text-slate-500" />
-            </NavLink>
-          </div>
         </nav>
 
         {/* Sidebar Footer */}
-        <div className="p-3 border-t border-slate-800/80 bg-slate-950/40 space-y-2">
+        <div className="p-3.5 border-t border-slate-800/80 bg-slate-950/40 space-y-2.5">
           {/* Active Admin Info */}
           <div className="px-3 py-2 rounded-lg bg-slate-800/50 flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-full bg-slate-700 flex items-center justify-center font-bold text-xs text-white">
