@@ -9,7 +9,6 @@ import {
   Building2,
   FileSpreadsheet,
   LogOut,
-  RotateCcw,
   Menu,
   X,
   ShieldCheck,
@@ -18,7 +17,7 @@ import {
 
 export default function AdminLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { maintenances, apars, resetDemoData, currentUser, isSupabaseConnected, supabaseSyncStatus, loadAllFromSupabase } = useApar();
+  const { maintenances, apars, currentUser, isSupabaseConnected, supabaseSyncStatus, loadAllFromSupabase } = useApar();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -26,13 +25,6 @@ export default function AdminLayout() {
   const pendingActionsCount = maintenances.filter(m => m.status === 'open' || m.status === 'pending_review').length;
   const pendingReviewCount = maintenances.filter(m => m.status === 'pending_review').length;
   const damagedAparsCount = apars.filter(a => a.status === 'rusak').length;
-
-  const handleReset = () => {
-    if (window.confirm('Reset semua data ke sampel awal Excel 2025? Perubahan yang Anda simpan akan dikembalikan.')) {
-      resetDemoData();
-      alert('Data berhasil di-reset ke kondisi awal.');
-    }
-  };
 
   const navItems = [
     { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -157,20 +149,12 @@ export default function AdminLayout() {
             </div>
           </div>
 
-          {/* Reset Demo Data & Logout */}
-          <div className="grid grid-cols-2 gap-1.5 pt-1">
-            <button
-              onClick={handleReset}
-              title="Reset ke Data Mentah Excel 2025"
-              className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset Data</span>
-            </button>
+          {/* Logout */}
+          <div className="pt-0.5">
             <button
               onClick={() => navigate('/login')}
               title="Keluar dari Panel Admin"
-              className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs text-slate-400 hover:text-rose-400 hover:bg-slate-800/80 transition-colors"
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium text-slate-300 bg-slate-800/40 hover:text-rose-400 hover:bg-slate-800/80 transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Keluar</span>
